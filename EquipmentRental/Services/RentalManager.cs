@@ -23,8 +23,19 @@ public class RentalManager {
 
     public decimal Return(Guid itemId, int delayDays = 0) {
         var rental = _rentals.FirstOrDefault(r => r.Item.Id == itemId);
+        if (rental.Item == null) return 0;
+        
         rental.Item.IsAvailable = true;
         _rentals.Remove(rental);
         return delayDays > 0 ? delayDays * 15.0m : 0;
+    }
+    
+    public void PrintAllItems()
+    {
+        foreach (var item in _items)
+        {
+            string status = item.IsAvailable ? "Dostępny" : "Wypożyczony";
+            Console.WriteLine($"{item.GetDetails()} | Status: {status}");
+        }
     }
 }
