@@ -9,5 +9,10 @@ public abstract class User {
 
 public class Student : User {
     public Student(int id, string name) : base(id, name) { }
-    public override int MaxItems => 2; // Student może mieć max 2 rzeczy
+    public override int MaxItems => 2;
+}
+
+public class Employee : User {
+    public Employee(int id, string name) : base(id, name) { }
+    public override int MaxItems => 5;
 }
